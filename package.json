@@ -1,0 +1,17 @@
+
+{
+  "name": "danz-ai-v2",
+  "version": "2.0.0",
+  "private": true,
+  "description": "DANZ AI V2 Android App",
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html dist/index.html"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
