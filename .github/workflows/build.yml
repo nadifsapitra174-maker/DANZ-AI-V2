@@ -15,18 +15,31 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
       - name: Install dependencies
         run: npm install
 
-      - name: Build Android APK
+      - name: Build web
+        run: npm run build
+
+      - name: Add Android
+        run: npx cap add android
+
+      - name: Sync Android
+        run: npx cap sync android
+
+      - name: Build APK
         run: |
-          npm run build
-          npx cap sync android
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
@@ -34,5 +47,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: DANZ-AI-V2-APK
+          name: DANZ-AI-V2
           path: android/app/build/outputs/apk/debug/app-debug.apk
